@@ -13,7 +13,7 @@ export function Footer() {
           <Image
             src="/logo.svg"
             alt="AFA Media"
-            width={150}
+            width={120}
             height={120}
             className="h-11 w-auto"
           />

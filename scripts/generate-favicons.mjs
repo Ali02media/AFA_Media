@@ -13,7 +13,7 @@ const PAD_RATIO = 0.15;
 
 async function padded(size, bg) {
   const inner = Math.round(size * (1 - PAD_RATIO * 2));
-  const logo = await sharp(svg, { density: 1200 })
+  const logo = await sharp(svg, { density: 300 })
     .resize({ width: inner, height: inner, fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()
     .toBuffer();
@@ -27,7 +27,7 @@ async function padded(size, bg) {
 
 async function social(width, height, bg) {
   const inner = Math.round(Math.min(width, height) * 0.5);
-  const logo = await sharp(svg, { density: 1200 })
+  const logo = await sharp(svg, { density: 300 })
     .resize({ width: inner, height: inner, fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()
     .toBuffer();
