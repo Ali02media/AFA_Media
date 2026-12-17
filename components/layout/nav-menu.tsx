@@ -131,7 +131,7 @@ export function NavMenu() {
       <div className="relative flex items-center justify-center px-5 py-4 sm:px-8">
         {/* Logo — left */}
         <Link href="/" className="absolute left-5 flex items-center sm:left-8" aria-label={`${site.name} home`}>
-          <Image src="/afa-logo.png" alt={site.name} width={132} height={105} className="h-9 w-auto" priority />
+          <Image src="/logo.svg" alt={site.name} width={132} height={105} className="h-9 w-auto" priority />
         </Link>
 
         {/* Toggle — centred */}

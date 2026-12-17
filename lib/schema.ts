@@ -24,7 +24,7 @@ export const organizationSchema = {
   url: site.url,
   logo: {
     "@type": "ImageObject",
-    url: `${site.url}/afa-logo.png`,
+    url: `${site.url}/logo.svg`,
     caption: `${site.name} logo`,
   },
   image: `${site.url}/opengraph-image.png`,

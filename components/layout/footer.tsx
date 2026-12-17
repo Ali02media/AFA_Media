@@ -11,7 +11,7 @@ export function Footer() {
         {/* Brand */}
         <div>
           <Image
-            src="/afa-logo.png"
+            src="/logo.svg"
             alt="AFA Media"
             width={150}
             height={120}
