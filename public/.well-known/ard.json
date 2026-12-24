@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "specVersion": "1.0",
   "name": "AFA Media",
   "description": "UK marketing agency for service businesses — high-converting websites, AI chatbots that capture every lead, and paid ads that target only buyers ready to book.",
   "url": "https://www.afamedia.co.uk",
@@ -8,26 +8,67 @@
     "email": "ali@afamedia.co.uk",
     "telephone": "+447516294378"
   },
-  "resources": [
+  "entries": [
     {
-      "type": "sitemap",
-      "url": "https://www.afamedia.co.uk/sitemap.xml"
+      "url": "https://www.afamedia.co.uk/",
+      "title": "Home",
+      "description": "Landing page — problem, services, pricing, book a call",
+      "type": "page"
     },
     {
-      "type": "llms",
-      "url": "https://www.afamedia.co.uk/llms.txt"
+      "url": "https://www.afamedia.co.uk/services",
+      "title": "Services",
+      "description": "Web design, AI chatbots and paid ads — what each includes, who it's for, and how it fits together",
+      "type": "page"
     },
     {
-      "type": "robots",
-      "url": "https://www.afamedia.co.uk/robots.txt"
+      "url": "https://www.afamedia.co.uk/pricing",
+      "title": "Pricing",
+      "description": "Monthly plans and one-time setup fees, with the founding-partner discount",
+      "type": "page"
+    },
+    {
+      "url": "https://www.afamedia.co.uk/philosophy",
+      "title": "Philosophy",
+      "description": "How we work, why we work this way, and the process from first call to live in 20 days",
+      "type": "page"
+    },
+    {
+      "url": "https://www.afamedia.co.uk/contact",
+      "title": "Contact",
+      "description": "Book a free 30-minute discovery call",
+      "type": "page"
+    },
+    {
+      "url": "https://www.afamedia.co.uk/privacy",
+      "title": "Privacy Policy",
+      "description": "Cookie use, analytics, session recording and data handling",
+      "type": "page"
+    },
+    {
+      "url": "https://www.afamedia.co.uk/terms",
+      "title": "Terms of Service",
+      "description": "Service terms and conditions",
+      "type": "page"
+    },
+    {
+      "url": "https://www.afamedia.co.uk/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Machine-readable list of every public URL",
+      "type": "sitemap"
+    },
+    {
+      "url": "https://www.afamedia.co.uk/llms.txt",
+      "title": "LLM guide",
+      "description": "Plain-text summary of this site for large language models",
+      "type": "llms"
+    },
+    {
+      "url": "https://www.afamedia.co.uk/robots.txt",
+      "title": "Robots",
+      "description": "Crawler directives",
+      "type": "robots"
     }
-  ],
-  "pages": [
-    { "url": "https://www.afamedia.co.uk/", "title": "Home", "purpose": "Overview and primary CTA" },
-    { "url": "https://www.afamedia.co.uk/services", "title": "Services", "purpose": "Web design, AI chatbots, paid ads — what each includes" },
-    { "url": "https://www.afamedia.co.uk/pricing", "title": "Pricing", "purpose": "Monthly plans and one-off project costs" },
-    { "url": "https://www.afamedia.co.uk/philosophy", "title": "Philosophy", "purpose": "How we work and the 20-day delivery process" },
-    { "url": "https://www.afamedia.co.uk/contact", "title": "Contact", "purpose": "Book a free discovery call" }
   ],
   "capabilities": {
     "browseable": true,

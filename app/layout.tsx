@@ -97,11 +97,6 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
-  other: {
-    // Auto-discovery for the Agent Resource Descriptor (ARD) at /.well-known/ard.json.
-    // Used by PSI's Agentic Browsing audit and agentic crawlers (ChatGPT, Perplexity, Claude).
-    "agent-manifest": "/.well-known/ard.json",
-  },
 };
 
 export default function RootLayout({
@@ -117,6 +112,11 @@ export default function RootLayout({
         lang="en-GB"
         className={`${nunito.variable} ${montserrat.variable} h-full antialiased`}
       >
+        <head>
+          {/* Agent Resource Discovery (ARD) manifest — used by PSI's Agentic Browsing audit
+              and WebMCP-aware agents (ChatGPT, Perplexity, Claude). */}
+          <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+        </head>
         {/* Cal.com preconnect+preload used to live here to warm embed.js during initial paint.
             That was correct when embed.js booted eagerly on load, but the calendar is now
             lazy-mounted via IntersectionObserver ~600px above the CTA (see booking-calendar.tsx),
