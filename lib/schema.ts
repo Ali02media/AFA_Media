@@ -81,6 +81,11 @@ export const organizationSchema = {
   },
   // sameAs: add verified social/profile URLs here once live (LinkedIn, Instagram, Google
   // Business Profile). Left out deliberately — a wrong or invented sameAs hurts entity trust.
+  foundingDate: "2025",
+  foundingLocation: {
+    "@type": "Place",
+    name: "Brighton, United Kingdom",
+  },
 } as const;
 
 /** The website entity — publisher points back to the org so authorship resolves site-wide. */

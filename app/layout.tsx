@@ -97,6 +97,11 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  other: {
+    // Auto-discovery for the Agent Resource Descriptor (ARD) at /.well-known/ard.json.
+    // Used by PSI's Agentic Browsing audit and agentic crawlers (ChatGPT, Perplexity, Claude).
+    "agent-manifest": "/.well-known/ard.json",
+  },
 };
 
 export default function RootLayout({

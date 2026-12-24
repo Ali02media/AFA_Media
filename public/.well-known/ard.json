@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "name": "AFA Media",
+  "description": "UK marketing agency for service businesses — high-converting websites, AI chatbots that capture every lead, and paid ads that target only buyers ready to book.",
+  "url": "https://www.afamedia.co.uk",
+  "logo": "https://www.afamedia.co.uk/logo.svg",
+  "contact": {
+    "email": "ali@afamedia.co.uk",
+    "telephone": "+447516294378"
+  },
+  "resources": [
+    {
+      "type": "sitemap",
+      "url": "https://www.afamedia.co.uk/sitemap.xml"
+    },
+    {
+      "type": "llms",
+      "url": "https://www.afamedia.co.uk/llms.txt"
+    },
+    {
+      "type": "robots",
+      "url": "https://www.afamedia.co.uk/robots.txt"
+    }
+  ],
+  "pages": [
+    { "url": "https://www.afamedia.co.uk/", "title": "Home", "purpose": "Overview and primary CTA" },
+    { "url": "https://www.afamedia.co.uk/services", "title": "Services", "purpose": "Web design, AI chatbots, paid ads — what each includes" },
+    { "url": "https://www.afamedia.co.uk/pricing", "title": "Pricing", "purpose": "Monthly plans and one-off project costs" },
+    { "url": "https://www.afamedia.co.uk/philosophy", "title": "Philosophy", "purpose": "How we work and the 20-day delivery process" },
+    { "url": "https://www.afamedia.co.uk/contact", "title": "Contact", "purpose": "Book a free discovery call" }
+  ],
+  "capabilities": {
+    "browseable": true,
+    "requiresJavaScript": false,
+    "supportsAgenticBrowsing": true
+  },
+  "policy": {
+    "allowAIIndexing": true,
+    "allowAICitation": true,
+    "requireAttribution": false
+  }
+}

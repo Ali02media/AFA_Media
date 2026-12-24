@@ -2,7 +2,21 @@
 
 > UK marketing agency for service businesses — high-converting websites, AI chatbots that capture every lead, and paid ads that target only buyers ready to book. Live in 20 days or you don't pay the setup.
 
-AFA Media builds and operates the growth stack for UK trade and service businesses: web design, AI voice/chat assistants, and paid media, all under one roof. Founded 2025, based in Brighton.
+AFA Media builds and operates the growth stack for UK trade and service businesses: web design, AI voice/chat assistants, and paid media, all under one roof. Founded 2025, based in Brighton, United Kingdom.
+
+## What AFA Media does
+
+- **Web design and conversion rate optimisation** — Next.js + React builds, mobile-first, Core Web Vitals scored 100 on PageSpeed Insights. Rebuilds for plumbers, electricians, HVAC installers, dentists, accountants, consultants and other UK service businesses whose current site isn't converting visitors into booked calls.
+- **AI chatbots and voice assistants** — 24/7 lead capture via web chat, SMS, WhatsApp and inbound voice. Qualifies leads, books into the owner's calendar, syncs to the CRM.
+- **Paid media** — Google Ads and Meta (Facebook/Instagram) Ads targeted at ready-to-book buyers, not window shoppers. Full-funnel: landing page, tracking, A/B testing, weekly reporting.
+
+## Who AFA Media serves
+
+UK-based service businesses: trades (plumbing, electrical, HVAC, roofing, gas, locksmiths), professional services (dentists, accountants, solicitors, consultants, coaches), and home services. Typically founders doing £100k–£2M revenue who want to stop relying on word-of-mouth and build a predictable lead pipeline.
+
+## Pricing
+
+Monthly retainer plans (Starter, Growth, Scale) plus one-off project fees for website rebuilds and AI chatbot setup. Current pricing is on the live Pricing page. Founding-partner discount available for the first cohort.
 
 ## Main pages
 
@@ -17,3 +31,4 @@ AFA Media builds and operates the growth stack for UK trade and service business
 - [Privacy Policy](https://www.afamedia.co.uk/privacy): Cookie use, analytics, session recording and data handling
 - [Terms of Service](https://www.afamedia.co.uk/terms): Service terms and conditions
 - [Sitemap](https://www.afamedia.co.uk/sitemap.xml): Machine-readable list of every public URL
+- [Agent Resource Descriptor](https://www.afamedia.co.uk/.well-known/ard.json): Structured agent manifest describing browsable resources
