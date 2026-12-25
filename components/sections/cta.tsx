@@ -15,7 +15,7 @@ export function CTA({
   decorations?: boolean;
 }) {
   return (
-    <section className="relative overflow-hidden py-28 sm:py-36">
+    <section className="relative overflow-hidden py-20 sm:py-36">
       {decorations && (
         <>
           {/* Ambient orbs */}

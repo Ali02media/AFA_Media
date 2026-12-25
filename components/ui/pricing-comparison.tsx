@@ -80,19 +80,14 @@ export function PricingComparison() {
         {/* Feature rows */}
         {pricingFeatures.map((row) => (
           <div key={row.label} className="contents">
-            <div className="hidden items-center bg-ink-2 px-6 py-4 text-sm text-mist lg:flex">
+            {/* Mobile: the label spans both plan columns once, so it isn't printed twice. */}
+            <div className="col-span-2 flex items-center bg-ink-2 px-5 pb-1 pt-3 text-sm font-medium text-foreground sm:px-8 lg:col-span-1 lg:px-6 lg:py-4 lg:font-normal lg:text-mist">
               {row.label}
             </div>
-            <div className="flex flex-col justify-center gap-1 bg-ink-2 px-5 py-4 sm:px-8">
-              <span className="text-xs uppercase tracking-wide text-mist-dim lg:hidden">
-                {row.label}
-              </span>
+            <div className="flex items-center bg-ink-2 px-5 pb-3 pt-1 sm:px-8 lg:py-4">
               <FeatureCell value={row.growth} />
             </div>
-            <div className="flex flex-col justify-center gap-1 bg-ink-3 px-5 py-4 sm:px-8">
-              <span className="text-xs uppercase tracking-wide text-mist-dim lg:hidden">
-                {row.label}
-              </span>
+            <div className="flex items-center bg-ink-3 px-5 pb-3 pt-1 sm:px-8 lg:py-4">
               <FeatureCell value={row.mastery} />
             </div>
           </div>

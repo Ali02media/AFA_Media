@@ -24,7 +24,7 @@ const pains = [
 
 export function Problem() {
   return (
-    <section className="relative py-28 sm:py-36">
+    <section className="relative py-20 sm:py-36">
       <Container>
         <Reveal>
           {/* Label + rule — this section's own identity (a data/editorial register: a short

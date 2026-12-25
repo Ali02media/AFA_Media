@@ -24,7 +24,7 @@ export function FAQ({
   const items = limit ? faqs.slice(0, limit) : faqs;
 
   return (
-    <section id={id} className="relative py-28 sm:py-36">
+    <section id={id} className="relative py-20 sm:py-36">
       <Container className="max-w-3xl">
         <SectionHeading
           title={

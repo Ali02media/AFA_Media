@@ -9,6 +9,7 @@ export const site = {
   email: "ali@afamedia.co.uk",
   phone: "+44 7516 294378",
   phoneHref: "tel:+447516294378",
+  whatsappHref: "https://wa.me/447516294378?text=Hi%20AFA%20Media%2C%20I%27d%20like%20to%20know%20more",
   location: "Brighton, United Kingdom",
   cal: {
     link: "ali-ahmed-lwiikf/30-min-meeting",

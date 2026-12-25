@@ -37,7 +37,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="-my-1 inline-block py-1 text-mist transition-colors hover:text-foreground"
+                  className="-my-2 inline-block py-2 text-mist transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </Link>
@@ -89,10 +89,10 @@ export function Footer() {
               2.5.8) while the negative margin cancels the padding out of the layout box, so the
               footer bar keeps exactly the height it had. */}
           <div className="flex gap-6">
-            <Link href="/privacy" className="-my-2 py-2 transition-colors hover:text-foreground">
+            <Link href="/privacy" className="-my-3.5 py-3.5 transition-colors hover:text-foreground">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="-my-2 py-2 transition-colors hover:text-foreground">
+            <Link href="/terms" className="-my-3.5 py-3.5 transition-colors hover:text-foreground">
               Terms of Service
             </Link>
           </div>

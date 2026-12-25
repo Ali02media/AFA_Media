@@ -21,7 +21,7 @@ export function ServicesSection({
   cardsBlur?: boolean;
 }) {
   return (
-    <section id={forceVisible ? undefined : "services"} className="relative py-28 sm:py-36">
+    <section id={forceVisible ? undefined : "services"} className="relative py-20 sm:py-36">
       <div className="pointer-events-none absolute right-0 top-1/3 -z-10 overflow-hidden">
         <div className="orb orb-teal h-[500px] w-[500px] opacity-25" />
       </div>
@@ -113,7 +113,7 @@ export function ServicesSection({
         <div className="mt-12 flex justify-center">
           <Link
             href="/services"
-            className="group -my-1.5 inline-flex items-center gap-2 py-1.5 text-sm font-medium text-mist transition-colors duration-200 hover:text-foreground"
+            className="group -my-3 inline-flex items-center gap-2 py-3 text-sm font-medium text-mist transition-colors duration-200 hover:text-foreground"
           >
             Explore all services in detail
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

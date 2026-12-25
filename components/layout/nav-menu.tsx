@@ -52,6 +52,27 @@ export function NavMenu() {
   const root = useRef<HTMLElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const [open, setOpen] = useState(false);
+  // Smart sticky: hide on scroll down, return on scroll up, always shown near the top.
+  const [show, setShow] = useState(true);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        if (y < 10) setShow(true);
+        else if (Math.abs(delta) > 8) setShow(delta < 0);
+        if (y < 10 || Math.abs(delta) > 8) lastY = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useGSAP(
     () => {
@@ -68,7 +89,6 @@ export function NavMenu() {
         .to(".js-backdrop", { height: "100vh", duration: DUR, ease: EASE }, 0)
         .to(".js-label-menu", { opacity: 0, duration: FADE }, 0)
         .to(".js-label-close", { opacity: 1, duration: FADE }, 0)
-        .to(".js-cta", { opacity: 0, duration: FADE }, 0)
         .to(
           chars,
           { yPercent: 0, opacity: 1, duration: CHAR_DUR, ease: EASE, stagger: CHAR_STAGGER },
@@ -126,13 +146,28 @@ export function NavMenu() {
   return (
     <header
       ref={root}
-      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-line bg-white transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        open || show ? "translate-y-0" : "-translate-y-full"
+      }`}
     >
       <div className="relative flex items-center justify-center px-5 py-4 sm:px-8">
-        {/* Logo — left */}
-        <Link href="/" className="absolute left-5 flex items-center sm:left-8" aria-label={`${site.name} home`}>
+        {/* Logo — left. Padding grows the tap target to 44px without moving the mark. */}
+        <Link href="/" className="absolute left-3.5 flex items-center p-1 sm:left-7" aria-label={`${site.name} home`}>
           <Image src="/logo.svg" alt={site.name} width={100} height={100} className="h-9 w-auto" priority />
         </Link>
+
+        {/* Desktop: links inline in the bar, no menu click needed. */}
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="cta-type rounded-full px-4 py-3 text-sm text-foreground transition-colors hover:text-brand-blue"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
         {/* Toggle — centred */}
         <button
@@ -145,7 +180,7 @@ export function NavMenu() {
           // under the 24px minimum in WCAG 2.2 (2.5.8 Target Size). Padding takes the hit area to
           // 32px WITHOUT any visual change — the row is `items-center` and its height is already
           // set by the taller 40px "Book a Call" button, so nothing moves.
-          className="cta-type flex cursor-pointer items-center gap-2 py-2 text-xs uppercase tracking-wide text-foreground sm:text-sm"
+          className="cta-type flex min-h-11 cursor-pointer items-center gap-2 px-2 text-xs uppercase tracking-wide text-foreground sm:text-sm lg:hidden"
         >
           {/* Burger → X. Two lines built from pseudo-elements, rotated when open. Duration +
               easing live in an inline style rather than the Tailwind `duration-[...]` +
@@ -174,12 +209,12 @@ export function NavMenu() {
           </span>
         </button>
 
-        {/* CTA — right. Fades out while the menu is open. */}
-        <div className="js-cta absolute right-5 sm:right-8">
+        {/* CTA — right. Stays visible with the menu open: it's the one action we want. */}
+        <div className="absolute right-5 sm:right-8">
           <button
             type="button"
             {...calAttrs}
-            className="cta-type bg-gradient-brand inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5"
+            className="cta-type bg-gradient-brand inline-flex h-11 items-center gap-1.5 rounded-full px-5 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5"
           >
             Book a Call
           </button>
@@ -192,7 +227,7 @@ export function NavMenu() {
           <div className="flex flex-1 flex-col justify-between">
             {/* Big links */}
             <nav
-              className="mt-8 flex flex-wrap lg:mt-16"
+              className="mt-6 flex flex-col"
               onMouseLeave={() => hoverBlur(null)}
             >
               {nav.map((item) => (
@@ -218,14 +253,25 @@ export function NavMenu() {
             {/* Footer lines */}
             <div className="mt-10 flex flex-wrap justify-between gap-y-2 text-xs uppercase text-mist lg:mt-16">
               {[
-                ["Email", site.email],
-                ["Phone", site.phone],
-                ["Location", site.location],
-              ].map(([label, value]) => (
+                ["Email", site.email, `mailto:${site.email}`],
+                ["Phone", site.phone, site.phoneHref],
+                ["WhatsApp", "Message us", site.whatsappHref],
+                ["Location", site.location, null],
+              ].map(([label, value, href]) => (
                 <ul key={label} className="w-1/2 overflow-hidden lg:w-auto">
                   <li className="js-footer-item will-change-[transform,opacity]">
                     <span className="text-mist-dim">{label}: </span>
-                    {value}
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="-my-2 inline-block py-2 normal-case text-foreground underline-offset-4 hover:underline"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
                   </li>
                 </ul>
               ))}
@@ -233,8 +279,8 @@ export function NavMenu() {
                 <li className="js-footer-item flex gap-4 will-change-[transform,opacity]">
                   {/* `-my-1 py-1` grows these to a 24px+ tap target (WCAG 2.2 2.5.8) with the
                       negative margin cancelling the padding back out of the layout. */}
-                  <Link href="/privacy" onClick={() => setOpen(false)} className="-my-1 inline-block py-1 hover:text-foreground">Privacy</Link>
-                  <Link href="/terms" onClick={() => setOpen(false)} className="-my-1 inline-block py-1 hover:text-foreground">Terms</Link>
+                  <Link href="/privacy" onClick={() => setOpen(false)} className="-my-2.5 inline-block py-2.5 hover:text-foreground">Privacy</Link>
+                  <Link href="/terms" onClick={() => setOpen(false)} className="-my-2.5 inline-block py-2.5 hover:text-foreground">Terms</Link>
                 </li>
               </ul>
             </div>

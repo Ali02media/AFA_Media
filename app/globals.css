@@ -317,3 +317,8 @@ body {
     animation: soft-fade 0.3s ease-out forwards;
   }
 }
+
+/* Phones: keep the hero copy clear of the laser, which is parked at 88% on small screens. */
+@media (max-width: 767px) {
+  .hero-copy { max-width: 76vw !important; }
+}

@@ -269,6 +269,16 @@
   50%      { opacity: 0.88; }
 }
 
+/* Phones: the hero copy spans the full width, so at 63.8% the beam cut straight through the
+   headline and CTA. Park it right of the text, as on desktop. The shaft's stops are baked
+   at 63.8%, so it's shifted by the difference; the var-driven layers just follow --lfc-x. */
+@media (max-width: 767px) {
+  .lfc { --lfc-x: 88% !important; }
+  .lfc-shaft { transform: translateX(24.2%); }
+  .lfc-floor { transform: translateX(14%); }
+  .lfc-pool, .lfc-fog { transform: translateX(26%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lfc-fog-inner,
   .lfc-wisps-inner,

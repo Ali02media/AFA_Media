@@ -6,7 +6,7 @@ import { PricingComparison } from "@/components/ui/pricing-comparison";
 
 export function PricingPreview() {
   return (
-    <section id="pricing" className="relative py-28 sm:py-36">
+    <section id="pricing" className="relative py-20 sm:py-36">
       <div className="absolute left-0 top-1/4 -z-10 h-[500px] w-[500px] rounded-full bg-brand-blue/10 blur-[120px]" />
       <Container>
         <Reveal>
@@ -28,7 +28,7 @@ export function PricingPreview() {
         <div className="mt-12 flex justify-center">
           <Link
             href="/pricing"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-mist transition-colors hover:text-foreground"
+            className="group -my-3 inline-flex items-center gap-2 py-3 text-sm font-medium text-mist transition-colors hover:text-foreground"
           >
             See full pricing & one-off projects
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

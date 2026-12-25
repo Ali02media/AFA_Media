@@ -91,7 +91,17 @@ export function Hero() {
         const rect = e.currentTarget.getBoundingClientRect();
         queue(e.clientX - rect.left, e.clientY - rect.top);
       }}
-      onPointerLeave={() => queue(-9999, -9999)}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') queue(-9999, -9999); }}
+      // Phones: a thumb drag becomes a page scroll, which fires pointercancel and stops
+      // pointermove dead. touchmove keeps firing through the scroll, so track it directly.
+      onTouchStart={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        queue(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+      }}
+      onTouchMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        queue(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+      }}
     >
       {/* CSS rendition of the laser — beam, floor splash, drifting fog and wisps built
           from gradients measured off the shader itself. It paints on the first frame and
@@ -129,7 +139,7 @@ export function Hero() {
         />
       )}
 
-      <div style={{
+      <div className="hero-copy" style={{
         position: 'absolute',
         top: '22vh',
         left: '8%',

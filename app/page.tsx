@@ -9,6 +9,10 @@ import { FAQ } from "@/components/sections/faq";
 import { faqs } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { faqSchema } from "@/lib/schema";
+import { ArrowUpRight } from "lucide-react";
+import { Container } from "@/components/ui/section";
+import { CalButton } from "@/components/cal";
+import { site } from "@/lib/site";
 
 // The Organization/business + WebSite entities are emitted globally in the root layout. The
 // homepage adds only the FAQPage, since it renders the FAQ accordion (Google shows those Q&As
@@ -43,6 +47,29 @@ export default function Home() {
       <CTA />
       <ProcessSection />
       <FAQ />
+
+      {/* Closing ask — the FAQ reader is the most convinced visitor on the page. */}
+      <section className="pb-20 sm:pb-28">
+        <Container className="flex max-w-3xl flex-col items-center gap-5 text-center">
+          <p className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
+            Still got a question? Ask us directly.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <CalButton className="bg-gradient-brand inline-flex h-12 items-center gap-2 rounded-full px-7 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5">
+              Book a Free Call
+              <ArrowUpRight className="h-4 w-4" />
+            </CalButton>
+            <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-type inline-flex h-12 items-center rounded-full border border-line bg-ink-3 px-7 text-sm font-semibold text-foreground transition-colors hover:border-brand-blue/40"
+            >
+              Message on WhatsApp
+            </a>
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

@@ -5,7 +5,7 @@ import { testimonials } from "@/lib/site";
 
 export function Proof() {
   return (
-    <section className="relative py-28 sm:py-36">
+    <section className="relative py-20 sm:py-36">
       <Container>
         <Reveal>
           <SectionHeading
