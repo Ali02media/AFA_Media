@@ -38,8 +38,12 @@ gsap.registerPlugin(useGSAP);
 // are slow, so the first ~200ms after a click showed nothing moving — hence the "delayed"
 // feel the owner reported. Replaced together as one change because a shorter duration under
 // power3.inOut still starts sluggish; a snappier ease is what actually solves it.
-const EASE = "power2.out";
-const DUR = 0.5;   // panel + backdrop expand — was 1s
+//
+// Smoothness pass: the panel now reveals with clip-path and the backdrop fades with opacity.
+// The old height tweens (panel height:auto, backdrop height:100vh) re-ran layout on every
+// frame, which is what made it stutter on phones. Closing plays the reverse 1.6× faster.
+const EASE = "power3.out";
+const DUR = 0.55;  // panel reveal + backdrop fade
 const FADE = 0.22; // burger→X, label cross-fade, CTA fade-out — was 0.35–1s
 const CHAR_START = 0.12;   // was 0.2, tightens the gap before letters appear
 const CHAR_DUR = 0.5;      // was 1
@@ -84,9 +88,13 @@ export function NavMenu() {
 
       tl.current = gsap
         .timeline({ paused: true })
-        // height:auto — GSAP measures the natural height, so the panel fits whatever's inside.
-        .to(".js-panel", { height: "auto", duration: DUR, ease: EASE }, 0)
-        .to(".js-backdrop", { height: "100vh", duration: DUR, ease: EASE }, 0)
+        .fromTo(
+          ".js-panel",
+          { clipPath: "inset(0% 0% 100% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: DUR, ease: EASE },
+          0,
+        )
+        .to(".js-backdrop", { opacity: 1, duration: DUR, ease: "power1.out" }, 0)
         .to(".js-label-menu", { opacity: 0, duration: FADE }, 0)
         .to(".js-label-close", { opacity: 1, duration: FADE }, 0)
         .to(".js-cta", { opacity: 0, duration: FADE }, 0)
@@ -108,9 +116,19 @@ export function NavMenu() {
   // animation can't drift out of sync with what the rest of the component thinks is happening.
   useEffect(() => {
     const t = tl.current;
-    if (!t) return;
-    if (open) t.play();
-    else t.reverse();
+    const panel = root.current?.querySelector<HTMLElement>(".js-panel");
+    if (!t || !panel) return;
+    // Reduced motion: jump straight to the end state instead of animating.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (open) {
+      // Hidden panels stay out of the tab order and screen readers until opened.
+      panel.style.visibility = "visible";
+      t.eventCallback("onReverseComplete", null);
+      t.timeScale(reduce ? 100 : 1).play();
+    } else {
+      t.eventCallback("onReverseComplete", () => { panel.style.visibility = "hidden"; });
+      t.timeScale(reduce ? 100 : 1.6).reverse();
+    }
   }, [open]);
 
   // Close on Escape. (Closing on navigation is done in each link's onClick rather than by
@@ -124,8 +142,11 @@ export function NavMenu() {
 
   // Lock the page behind the menu while it's open.
   useEffect(() => {
+    // Pad by the scrollbar's width so the page doesn't jump sideways when it disappears.
+    const gap = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    document.body.style.paddingRight = open && gap > 0 ? `${gap}px` : "";
+    return () => { document.body.style.overflow = ""; document.body.style.paddingRight = ""; };
   }, [open]);
 
   const hoverBlur = (hoveredHref: string | null) => {
@@ -147,11 +168,22 @@ export function NavMenu() {
   return (
     <header
       ref={root}
-      className={`fixed inset-x-0 top-0 z-50 border-b border-line bg-white transition-transform duration-300 ease-out motion-reduce:transition-none ${
+      // Tailwind v4's translate-y-* sets the CSS `translate` property, not `transform`.
+      style={{ transition: "translate 320ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+      className={`fixed inset-x-0 top-0 z-50 motion-reduce:!transition-none ${
         open || show ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="relative flex items-center justify-center px-5 py-4 sm:px-8">
+      {/* Dark backdrop below the bar: fades in while the menu is open; tap it to close. */}
+      <div
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+        className={`js-backdrop absolute left-0 top-0 h-screen w-full bg-black/50 opacity-0 ${
+          open ? "" : "pointer-events-none"
+        }`}
+      />
+
+      <div className="relative z-10 flex items-center justify-center border-b border-line bg-white px-5 py-4 sm:px-8">
         {/* Logo — left */}
         <Link href="/" className="absolute left-5 flex items-center sm:left-8" aria-label={`${site.name} home`}>
           <Image src="/logo.svg" alt={site.name} width={100} height={100} className="h-9 w-auto" priority />
@@ -209,8 +241,12 @@ export function NavMenu() {
         </div>
       </div>
 
-      {/* PANEL — height animates 0 → auto */}
-      <div id="nav-panel" className="js-panel h-0 overflow-hidden">
+      {/* PANEL: sits under the bar, revealed top-down with clip-path. */}
+      <div
+        id="nav-panel"
+        style={{ clipPath: "inset(0% 0% 100% 0%)", visibility: "hidden" }}
+        className="js-panel absolute left-0 top-full w-full bg-white"
+      >
         <div className="flex flex-col gap-10 px-5 pb-16 sm:px-8 lg:flex-row lg:justify-between">
           <div className="flex flex-1 flex-col justify-between">
             {/* Big links */}
@@ -230,7 +266,7 @@ export function NavMenu() {
                   {/* One span per character so they can stagger independently. Spaces become
                       non-breaking or they collapse once the spans are inline-block. */}
                   {item.label.split("").map((ch, i) => (
-                    <span key={i} className="js-char inline-block will-change-[transform,opacity]">
+                    <span key={i} className="js-char inline-block">
                       {ch === " " ? " " : ch}
                     </span>
                   ))}
@@ -246,14 +282,14 @@ export function NavMenu() {
                 ["Location", site.location],
               ].map(([label, value]) => (
                 <ul key={label} className="w-1/2 overflow-hidden lg:w-auto">
-                  <li className="js-footer-item will-change-[transform,opacity]">
+                  <li className="js-footer-item">
                     <span className="text-mist-dim">{label}: </span>
                     {value}
                   </li>
                 </ul>
               ))}
               <ul className="w-1/2 overflow-hidden lg:w-auto">
-                <li className="js-footer-item flex gap-4 will-change-[transform,opacity]">
+                <li className="js-footer-item flex gap-4">
                   {/* `-my-1 py-1` grows these to a 24px+ tap target (WCAG 2.2 2.5.8) with the
                       negative margin cancelling the padding back out of the layout. */}
                   <Link href="/privacy" onClick={() => setOpen(false)} className="-my-1 inline-block py-1 hover:text-foreground">Privacy</Link>
@@ -264,9 +300,6 @@ export function NavMenu() {
           </div>
         </div>
       </div>
-
-      {/* Dark backdrop below the bar — grows to cover the page while the menu is open. */}
-      <div className="js-backdrop pointer-events-none absolute left-0 top-full h-0 w-full bg-black/50" />
     </header>
   );
 }
