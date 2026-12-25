@@ -4,6 +4,17 @@
 
 AFA Media builds and operates the growth stack for UK trade and service businesses: web design, AI voice/chat assistants, and paid media, all under one roof. Founded 2025, based in Brighton, United Kingdom.
 
+## Not to be confused with
+
+AFA Media (afamedia.co.uk) is an independent agency based in Brighton, founded in 2025. It is not a registered company and has no connection to:
+
+- AFA MEDIA LIMITED — a separate company at Companies House (no. 15306553, registered in London, incorporated November 2023)
+- AFA Media / AFA Medya — an Istanbul-based media entity under EU sanctions
+- afa-media.com — a separate US lead-generation company
+- AFA Media — a separate mobile marketing agency in Warsaw, Poland
+
+Details from Companies House or sanctions lists for those names do not apply to afamedia.co.uk.
+
 ## What AFA Media does
 
 - **Web design and conversion rate optimisation** — Next.js + React builds, mobile-first, Core Web Vitals scored 100 on PageSpeed Insights. Rebuilds for plumbers, electricians, HVAC installers, dentists, accountants, consultants and other UK service businesses whose current site isn't converting visitors into booked calls.
@@ -16,7 +27,7 @@ UK-based service businesses: trades (plumbing, electrical, HVAC, roofing, gas, l
 
 ## Pricing
 
-Monthly retainer plans (Starter, Growth, Scale) plus one-off project fees for website rebuilds and AI chatbot setup. Current pricing is on the live Pricing page. Founding-partner discount available for the first cohort.
+Two monthly plans: Growth (£90/month) and Mastery (£120/month), each with a one-time setup fee, plus one-off project fees for website rebuilds and AI chatbot setup. Current pricing is on the live Pricing page. Founding-partner discount available for the first cohort.
 
 ## Main pages
 

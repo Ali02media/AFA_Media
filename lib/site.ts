@@ -11,6 +11,8 @@ export const site = {
   phoneHref: "tel:+447516294378",
   whatsappHref: "https://wa.me/447516294378?text=Hi%20AFA%20Media%2C%20I%27d%20like%20to%20know%20more",
   location: "Brighton, United Kingdom",
+  disambiguation:
+    "AFA Media is an independent web design, AI chatbot and paid ads agency based in Brighton, founded in 2025. It is not a registered company and is not connected to AFA MEDIA LIMITED (Companies House 15306553, London) or any other business using the AFA Media name.",
   cal: {
     link: "ali-ahmed-lwiikf/30-min-meeting",
     namespace: "30-min-meeting",

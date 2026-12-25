@@ -24,6 +24,10 @@ export function Footer() {
           <p className="mt-6 text-xs text-mist-dim">
             GDPR compliant · UK-based · Est. 2025
           </p>
+          <p className="mt-2 max-w-xs text-xs leading-relaxed text-mist-dim">
+            Independent agency based in Brighton. Not affiliated with AFA Media Limited or any
+            other company using the AFA Media name.
+          </p>
         </div>
 
         {/* Nav */}

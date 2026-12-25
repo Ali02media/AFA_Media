@@ -20,7 +20,9 @@ export const organizationSchema = {
   "@type": ["Organization", "ProfessionalService"],
   "@id": ORG_ID,
   name: site.name,
-  legalName: site.name,
+  // No legalName: AFA Media isn't a registered company, and "AFA Media" as a legal name made
+  // Google merge us with the unrelated AFA MEDIA LIMITED (Companies House 15306553).
+  disambiguatingDescription: site.disambiguation,
   url: site.url,
   logo: {
     "@type": "ImageObject",

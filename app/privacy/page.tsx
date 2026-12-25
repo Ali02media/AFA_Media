@@ -64,6 +64,10 @@ export default function PrivacyPage() {
               .
             </p>
             <p className="mt-3">
+              AFA Media is not a registered company and is not connected to AFA MEDIA LIMITED
+              (Companies House 15306553) or any other business using a similar name.
+            </p>
+            <p className="mt-3">
               We are the <strong className="text-foreground">data controller</strong> for the
               personal data described here. For questions or to exercise any of your rights,
               contact{" "}
