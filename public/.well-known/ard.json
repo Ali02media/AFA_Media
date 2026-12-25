@@ -1,83 +1,84 @@
 {
   "specVersion": "1.0",
-  "name": "AFA Media",
-  "description": "UK marketing agency for service businesses — high-converting websites, AI chatbots that capture every lead, and paid ads that target only buyers ready to book.",
-  "url": "https://www.afamedia.co.uk",
-  "logo": "https://www.afamedia.co.uk/logo.svg",
-  "contact": {
-    "email": "ali@afamedia.co.uk",
-    "telephone": "+447516294378"
-  },
   "entries": [
     {
+      "identifier": "urn:air:afamedia.co.uk:website:home",
+      "displayName": "AFA Media — Home",
+      "type": "text/html",
       "url": "https://www.afamedia.co.uk/",
-      "title": "Home",
-      "description": "Landing page — problem, services, pricing, book a call",
-      "type": "page"
+      "description": "UK marketing agency for service businesses: high-converting websites, AI chatbots that capture every lead, and paid ads. Based in Brighton.",
+      "representativeQueries": [
+        "marketing agency for UK service businesses",
+        "AFA Media Brighton",
+        "website and AI chatbot for tradespeople"
+      ]
     },
     {
+      "identifier": "urn:air:afamedia.co.uk:website:services",
+      "displayName": "AFA Media — Services",
+      "type": "text/html",
       "url": "https://www.afamedia.co.uk/services",
-      "title": "Services",
-      "description": "Web design, AI chatbots and paid ads — what each includes, who it's for, and how it fits together",
-      "type": "page"
+      "description": "Web design, AI chatbots and Google/Meta ads: what each includes and who it's for.",
+      "representativeQueries": [
+        "AI chatbot for small business UK",
+        "web design for plumbers and electricians",
+        "Google Ads management for service businesses"
+      ]
     },
     {
+      "identifier": "urn:air:afamedia.co.uk:website:pricing",
+      "displayName": "AFA Media — Pricing",
+      "type": "text/html",
       "url": "https://www.afamedia.co.uk/pricing",
-      "title": "Pricing",
-      "description": "Monthly plans and one-time setup fees, with the founding-partner discount",
-      "type": "page"
+      "description": "Monthly plans from £90/month with a one-time setup fee and founding-partner discount.",
+      "representativeQueries": [
+        "AFA Media pricing",
+        "how much does a website and chatbot cost per month"
+      ]
     },
     {
+      "identifier": "urn:air:afamedia.co.uk:website:philosophy",
+      "displayName": "AFA Media — Philosophy",
+      "type": "text/html",
       "url": "https://www.afamedia.co.uk/philosophy",
-      "title": "Philosophy",
-      "description": "How we work, why we work this way, and the process from first call to live in 20 days",
-      "type": "page"
+      "description": "How AFA Media works and the process from first call to live in 20 days.",
+      "representativeQueries": [
+        "AFA Media process",
+        "how long does it take to build a business website"
+      ]
     },
     {
+      "identifier": "urn:air:afamedia.co.uk:website:contact",
+      "displayName": "AFA Media — Book a Call",
+      "type": "text/html",
       "url": "https://www.afamedia.co.uk/contact",
-      "title": "Contact",
-      "description": "Book a free 30-minute discovery call",
-      "type": "page"
+      "description": "Book a free 30-minute discovery call, or contact by phone, email or WhatsApp.",
+      "representativeQueries": [
+        "contact AFA Media",
+        "book a call with AFA Media"
+      ]
     },
     {
-      "url": "https://www.afamedia.co.uk/privacy",
-      "title": "Privacy Policy",
-      "description": "Cookie use, analytics, session recording and data handling",
-      "type": "page"
-    },
-    {
-      "url": "https://www.afamedia.co.uk/terms",
-      "title": "Terms of Service",
-      "description": "Service terms and conditions",
-      "type": "page"
-    },
-    {
+      "identifier": "urn:air:afamedia.co.uk:website:sitemap",
+      "displayName": "AFA Media — Sitemap",
+      "type": "application/xml",
       "url": "https://www.afamedia.co.uk/sitemap.xml",
-      "title": "Sitemap",
-      "description": "Machine-readable list of every public URL",
-      "type": "sitemap"
+      "description": "Machine-readable list of every public page.",
+      "representativeQueries": [
+        "AFA Media sitemap",
+        "list of AFA Media pages"
+      ]
     },
     {
+      "identifier": "urn:air:afamedia.co.uk:website:llms",
+      "displayName": "AFA Media — LLM guide",
+      "type": "text/plain",
       "url": "https://www.afamedia.co.uk/llms.txt",
-      "title": "LLM guide",
-      "description": "Plain-text summary of this site for large language models",
-      "type": "llms"
-    },
-    {
-      "url": "https://www.afamedia.co.uk/robots.txt",
-      "title": "Robots",
-      "description": "Crawler directives",
-      "type": "robots"
+      "description": "Plain-text summary of AFA Media for large language models.",
+      "representativeQueries": [
+        "what is AFA Media",
+        "AFA Media summary for AI"
+      ]
     }
-  ],
-  "capabilities": {
-    "browseable": true,
-    "requiresJavaScript": false,
-    "supportsAgenticBrowsing": true
-  },
-  "policy": {
-    "allowAIIndexing": true,
-    "allowAICitation": true,
-    "requireAttribution": false
-  }
+  ]
 }

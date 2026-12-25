@@ -44,3 +44,9 @@
   to = "/philosophy"
   status = 301
   force = true
+
+# ARD manifest media type per the Agentic Resource Discovery spec.
+[[headers]]
+  for = "/.well-known/ard.json"
+  [headers.values]
+    Content-Type = "application/ai-catalog+json"
